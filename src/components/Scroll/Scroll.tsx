@@ -1,11 +1,8 @@
 import { ReactNode } from 'react';
-import './scroll.styles.css';
 
 const Scroll = ({ children }: { children: ReactNode }) => (
-    <div className="scroll-container">
-        {
-            children
-        }
+    <div className="scroll-container" role="region" aria-label="Robot cards" tabIndex={0}>
+        {children}
     </div>
 );
 
