@@ -6,14 +6,18 @@ const SearchBox = () => {
   const searchQuery = useAppSelector((state) => state.search.searchQuery);
 
   return (
-    <div className="pa2">
+    <div className="search-control">
+      <svg className="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="1.7" />
+        <path d="m16 16 4.2 4.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </svg>
       <input
-        className="pa3 ba b--green bg-lightest-blue"
+        className="search-input"
         value={searchQuery}
         type="search"
         aria-label="Search robots"
         onChange={(event) => dispatch(setSearchQuery(event.target.value))}
-        placeholder="search robots"
+        placeholder="Search robots"
       />
     </div>
   );

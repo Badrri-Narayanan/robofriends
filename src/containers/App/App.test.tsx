@@ -62,6 +62,22 @@ describe('App', () => {
     expect(screen.getByAltText("Bret's robot avatar")).toBeInTheDocument();
   });
 
+  it('shows an empty state when no robots match the search', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(robots) }))
+    );
+    const user = userEvent.setup();
+
+    renderApp();
+    await screen.findByText('Bret');
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search robots' }), 'nobody');
+
+    expect(screen.getByText('No robots match that search. Try another name.')).toBeInTheDocument();
+    expect(screen.getByText('0').parentElement).toHaveTextContent('0 robots');
+  });
+
   it('shows an error with a retry button that refetches', async () => {
     const fetchMock = vi
       .fn()
@@ -73,7 +89,7 @@ describe('App', () => {
 
     renderApp();
 
-    expect(await screen.findByText('Something went wrong')).toBeInTheDocument();
+    expect(await screen.findByText('We couldn’t load your friends')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Try again' }));
 
